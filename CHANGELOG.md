@@ -4,8 +4,8 @@ All notable changes to this plugin are documented here.
 
 ## Unreleased
 
-- README: link the Claude directory listing, add Claude Science setup, add browser sign-in commands for Claude Code and Codex, add three first prompts, and explain what to do when a client asks you to connect again.
-- literature-review: describe `literature_search` as it works now. It selects and groups papers, takes no journal or year filters, and leaves the written review to your client.
+- README: correct the setup steps for Claude, Claude Science, Claude Code, Codex, Cursor, and ChatGPT; link the Claude directory listing; add three first prompts; explain what to do when a client asks you to connect again; and clarify which steps depend on your plan.
+- README and SUPPORT: link directly to the www.corbis.ai contact page.
 
 ## 0.5.4
 

@@ -41,7 +41,7 @@ If your client can read MCP resources, read `docs://workflow-packs/literature-se
 5. Write the review using `references/output-format.md`.
 6. If the user wants the references as a file, call `export_citations` (BibTeX, Markdown, or JSON). For a named citation style (APA, MLA, Chicago, or Harvard), call `format_citation` with that style using the metadata already returned by `get_paper_details_batch`; say that formatting does not re-verify it. For a Markdown or BibTeX reference list instead of a named style, use `render_citations`.
 
-Managed upgrade: if the user asks Corbis to pick and group the papers itself, one `literature_search` call can replace steps 2 to 4 on enterprise plans; you still write the review in step 5. It takes no journal or year filters, so when the user set either, run the steps above instead. If it is unavailable or denied, run the steps above. Its abstracts are complete; call `get_paper_details_batch` before step 6 only for cited papers whose metadata it did not return, at most 25 IDs per call.
+Managed synthesis upgrade: if the user asks Corbis to write the synthesis itself, `literature_search` can replace steps 2 to 5 on enterprise plans; if it is unavailable or denied, run the steps above. When `literature_search` does run, call `get_paper_details_batch` before step 6 on the papers you cite whose full metadata it did not return, at most 25 IDs per call.
 
 ## Claim check
 
