@@ -32,7 +32,7 @@ Narrow questions get a quick answer that uses at most five Corbis tool calls, fo
 This plugin packages the same Corbis connector and skills for Claude, Codex, Cursor, and OpenAI plugin hosts. Skill loading and native UI depend on the host. Ordinary Corbis tools remain available through compatible remote MCP connections.
 
 - **Claude (claude.ai and Cowork):** install the [official Corbis plugin from the Claude directory](https://claude.ai/customize/plugins/id/c8d4be38-e8ed-459a-a79a-605e809a384f%40anthropic-plugin-directory), open its Connectors tab, connect Corbis, and sign in with your Corbis account. No API key is needed. On Team and Enterprise plans, an Owner may need to allow the plugin and add its connector first. Watch the [42-second silent walkthrough](https://youtu.be/-XH1-YHGkjg) to see its skills and tools in Claude. If you cannot install the plugin, add a [custom connector](https://claude.ai/customize/connectors?modal=add-custom-connector) named `Corbis` with the URL `https://www.corbis.ai/api/mcp/universal` and OAuth. Claude Free allows one custom connector. On Team and Enterprise plans, an Owner adds it for the organization, then each member signs in.
-- **Claude Science:** Claude Science now runs inside Claude on paid plans and works alongside the connectors and skills already in your account. Turn it on at [claude.ai/science](https://claude.ai/science) (on Team and Enterprise plans, an Owner turns it on first), then add Corbis to Claude as described above. The standalone desktop app is being retired; see the [migration FAQ](https://claude.com/docs/claude-science/migration-faq).
+- **Claude Science:** Claude Science now runs inside Claude on paid plans and works alongside the connectors and skills already in your account. Turn it on at [claude.ai/science](https://claude.ai/science) (on Team and Enterprise plans, an Owner turns it on first), then add Corbis to Claude as described above. Access to the standalone desktop app ended on December 16, 2026 (January 8, 2027 on Enterprise). To move your work, see the [migration FAQ](https://claude.com/docs/claude-science/migration-faq).
 - **Claude Code:** if you added the plugin on claude.ai with the same account, it syncs to Claude Code. Otherwise, install it from your shell:
 
   ```bash
@@ -52,13 +52,13 @@ This plugin packages the same Corbis connector and skills for Claude, Codex, Cur
   codex mcp add corbis --url https://www.corbis.ai/api/mcp/universal
   ```
 
-  To sign in again later, run `codex mcp login corbis`. On a machine without a browser, press Ctrl+C when `add` waits for sign-in (the server is already saved), then run `codex mcp login corbis --no-browser`, open the printed URL on any device, and paste the full callback URL back into the terminal. Install the skills separately with the [Skills CLI](#skills).
-- **Cursor:** add this to `~/.cursor/mcp.json`, then complete the browser sign-in. No API key is needed. Install the skills separately with the [Skills CLI](#skills).
+  To sign in again later, run `codex mcp login corbis`. On a machine without a browser, press Ctrl+C when `add` waits for sign-in (the server is already saved), then run `codex mcp login corbis --no-browser`, open the printed URL on any device, and paste the full callback URL back into the terminal (the input is hidden). Install the skills separately with the [Skills CLI](#skills).
+- **Cursor (now Grok Build):** add this to `~/.cursor/mcp.json`, then complete the browser sign-in; if it does not open, find Corbis under **Customize** in the sidebar. If the file already lists servers, add only the `corbis` entry inside `mcpServers`. No API key is needed. Install the skills separately with the [Skills CLI](#skills).
 
   ```json
   { "mcpServers": { "corbis": { "url": "https://www.corbis.ai/api/mcp/universal" } } }
   ```
-- **ChatGPT:** open [ChatGPT Plugins](https://chatgpt.com/plugins), choose **Add custom MCP server**, name it `Corbis`, enter `https://www.corbis.ai/api/mcp/universal` as the server URL, choose OAuth, confirm the notice, and select **Create as a plugin**. This connects the tools, not the packaged skills. Workspace policy may restrict custom servers.
+- **ChatGPT:** open [ChatGPT Plugins](https://chatgpt.com/plugins), select the plus button, then **Add custom MCP server**. Name it `Corbis`, enter `https://www.corbis.ai/api/mcp/universal` as the server URL, choose OAuth, confirm the notice, and select **Create as a plugin**. Install the new plugin and sign in when prompted, then start a new chat, type `@`, and select Corbis. This connects the tools, not the packaged skills. Workspace policy may restrict custom servers.
 - **Other OpenAI plugin hosts:** where your host offers the portable Corbis plugin, install it and connect your Corbis account when prompted. Availability differs by host, plan, and workspace policy; see the [OpenAI extensions guide](https://developers.openai.com/plugins/build/extensions).
 
 If Corbis is already connected another way, such as a custom connector or a manual server entry, keep one connection. Some clients show the same tools twice. Claude Code uses only one entry, and a manual entry replaces the plugin's.
@@ -75,7 +75,7 @@ Paste one of these into a connected client. The client may ask you to approve th
 
 ## Plans
 
-Every skill works on standard Corbis plans. A few optional steps (managed literature search and grouping, scored claim verification, and scored referee and audit evaluations) use premium tools that are available on enterprise plans. On paid plans, paper-review also uses the Corbis referee and technical-audit procedures. Without them, the skill says so once and finishes with the standard tools. Tool calls use Corbis credits. Current plans and credit costs: https://www.corbis.ai/pricing
+Every skill works on standard Corbis plans. A few optional steps (managed literature search and grouping, scored claim verification, and scored referee and audit evaluations) use premium tools that are available on enterprise plans. On paid plans, paper-review 0.5.4 and later also uses the Corbis referee and technical-audit procedures; a directory listing can carry an earlier version. Without them, the skill says so once and finishes with the standard tools. Tool calls use Corbis credits. Current plans and credit costs: https://www.corbis.ai/pricing
 
 ## Data and privacy
 
