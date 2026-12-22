@@ -2,6 +2,11 @@
 
 All notable changes to this plugin are documented here.
 
+## Unreleased
+
+- README: link the Claude directory listing, add Claude Science setup, add browser sign-in commands for Claude Code and Codex, add three first prompts, and explain what to do when a client asks you to connect again.
+- literature-review: describe `literature_search` as it works now. It selects and groups papers, takes no journal or year filters, and leaves the written review to your client.
+
 ## 0.5.4
 
 - paper-review: on paid plans, a technical audit follows the Corbis technical-audit procedure (`technical_audit_procedure`) on your own model, with adversarial verification of every finding, and is checked with `technical_audit_check` before delivery. Without a paid plan the skill uses its phase file as before.

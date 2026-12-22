@@ -31,18 +31,42 @@ Narrow questions get a quick answer that uses at most five Corbis tool calls, fo
 
 This plugin packages the same Corbis connector and skills for Claude, Codex, Cursor, and OpenAI plugin hosts. Skill loading and native UI depend on the host. Ordinary Corbis tools remain available through compatible remote MCP connections.
 
-- **Claude (claude.ai and Cowork):** once the plugin is listed in the Claude directory, install it, open its Connectors tab, connect Corbis, and sign in with your Corbis account.
-- **Claude Code:** install the plugin, run `/mcp`, choose `corbis`, and complete the browser sign-in. If you prefer a key to browser sign-in, create a personal MCP API key in Corbis Settings and follow the Claude Code steps in the [Corbis MCP guide](https://www.corbis.ai/docs/mcp-guide). Use this instead of the plugin's connection, not alongside it. Send the key only in an `Authorization` header, never in the URL, and keep it out of shell history and shared files.
-- **Codex:** install the plugin from a configured Codex marketplace, or point Codex at this repository directly. Codex reads the connector from `.codex-plugin/plugin.json` and completes the same OAuth sign-in as Claude Code.
+- **Claude (claude.ai and Cowork):** install the [official Corbis plugin from the Claude directory](https://claude.ai/customize/plugins/id/c8d4be38-e8ed-459a-a79a-605e809a384f%40anthropic-plugin-directory) (paid Claude plans), open its Connectors tab, connect Corbis, and sign in with your Corbis account. No API key is needed. Watch the [42-second silent walkthrough](https://youtu.be/-XH1-YHGkjg) to see its skills and tools in Claude. On Claude Free or managed plans where plugin installation is unavailable, add a [custom MCP connector](https://claude.ai/customize/connectors?modal=add-custom-connector) named `Corbis` pointing at `https://www.corbis.ai/api/mcp/universal` with OAuth.
+- **Claude Science:** install this plugin from the Claude directory and connect Corbis on its Connectors tab. The connector is then on your claude.ai account, so it appears in Claude Science under Settings, Connectors, as does a Corbis connector your organization added for you. Claude Science must be signed in to the same Claude organization where you installed the plugin. Without the plugin, choose Settings, Connectors, Add connector, Remote, name it `corbis`, paste `https://www.corbis.ai/api/mcp/universal`, and sign in with your Corbis account. No API key is needed. On Team and Enterprise plans, this works only if your organization allows custom connectors. If your organization installs this plugin for you as Installed by default or Required, its skills sync to Claude Science too; otherwise import them from this repository with Settings, Skills, Add skill, Import from GitHub. Importing the skills does not connect Corbis, and imported skills do not update on their own: to check, open the repository's menu under Settings, Skills, Imported and select Check for updates. See the [Claude Science connectors and skills guide](https://claude.com/docs/claude-science/connectors-and-skills).
+- **Claude Code:** install the plugin, run `/mcp`, choose `corbis`, and complete the browser sign-in. To connect the tools without the plugin's skills, run this in your shell instead, then sign in through `/mcp`:
+
+  ```bash
+  claude mcp add --transport http corbis https://www.corbis.ai/api/mcp/universal
+  ```
+
+  No API key is needed. For scripts and other sessions without a browser, create a personal MCP API key in Corbis Settings and follow the Claude Code steps in the [Corbis MCP guide](https://www.corbis.ai/docs/mcp-guide). Use this instead of the plugin's connection, not alongside it. Send the key only in an `Authorization` header, never in the URL, and keep it out of shell history and shared files.
+- **Codex:** install the plugin from a configured Codex marketplace, or point Codex at this repository directly. Codex reads the connector from `.codex-plugin/plugin.json` and completes the same OAuth sign-in as Claude Code. To connect the tools without the plugin's skills, run these in your shell instead and approve the browser sign-in that Codex opens:
+
+  ```bash
+  codex mcp add corbis --url https://www.corbis.ai/api/mcp/universal
+  codex mcp login corbis
+  ```
+
+  The Codex CLI and IDE extension share this configuration. On a machine without a browser, run `codex mcp login corbis --no-browser`.
 - **Cursor:** install the plugin from the Cursor marketplace, or add it from this repository under Cursor Settings, MCP. Cursor is an OAuth-only client for this connector; sign in when prompted.
 - **OpenAI plugin hosts:** install the portable Corbis plugin from your host's available plugin source, then connect the Corbis account when prompted. On supported hosts, open Corbis from the sidebar or conversation panel. Paper mentions depend on desktop host support. Availability differs by host, plan, and workspace policy; see the [OpenAI extensions guide](https://developers.openai.com/plugins/build/extensions).
 - **A direct ChatGPT MCP connection:** reaches Corbis tools without proving the packaged skills or native entrypoints are installed. Use the complete plugin for hosts that support bundled skills.
 
 If the Corbis connector is already added another way, such as a custom connector or a manual server entry, the client sees the same tools twice. Keep one connection: disable the extra entry from that client's MCP or connector settings.
 
+If a client that was already connected asks you to connect Corbis again, sign in again. Corbis needs a first and last name on the account before tools run, and the sign-in page asks for them if they are missing.
+
+## First prompts
+
+Paste one of these into a connected client. The client may ask you to approve the Corbis tool the first time.
+
+- **Academic papers:** "Use Corbis to find three academic papers on commercial real estate cap rates. Include a DOI or source link for each paper."
+- **Economic data:** "Use Corbis to pull the FRED 10-year Treasury yield and year-over-year CPI inflation, monthly for the past five years. Describe how the gap between them has changed and link each series."
+- **Commercial real estate market:** "Use Corbis to get the current office market snapshot for Austin, Texas. Report the cap rate, occupancy, and asking rent with the sample size and date behind each figure."
+
 ## Plans
 
-Every skill works on standard Corbis plans. A few optional steps (managed literature synthesis, scored claim verification, and scored referee and audit evaluations) use premium tools that are available on enterprise plans. Without them, the skill says so once and finishes with the standard tools. Tool calls use Corbis credits. Current plans and credit costs: https://www.corbis.ai/pricing
+Every skill works on standard Corbis plans. A few optional steps (managed literature search and grouping, scored claim verification, and scored referee and audit evaluations) use premium tools that are available on enterprise plans. Without them, the skill says so once and finishes with the standard tools. Tool calls use Corbis credits. Current plans and credit costs: https://www.corbis.ai/pricing
 
 ## Data and privacy
 
@@ -66,4 +90,4 @@ The plugin files in this repository are MIT licensed. The Corbis service is prop
 
 ## Source
 
-Agentic Assets publishes this repository from its internal source, and each release replaces its contents. To report a problem or suggest a change, open an issue here or [contact Corbis](https://corbis.ai/contact); changes are made in the source and arrive in the next release.
+Agentic Assets publishes this repository from its internal source, and each release replaces its contents. To report a problem or suggest a change, open an issue here or [contact Corbis](https://www.corbis.ai/contact); changes are made in the source and arrive in the next release.
