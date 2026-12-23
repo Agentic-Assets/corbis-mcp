@@ -24,7 +24,7 @@ Gaps visible in the returned papers. Label any gap you infer beyond them as your
 
 ## 6. Evidence table
 
-| Paper (author, year) | Setting and data | Method | Main finding | Relevance to the question |
+| Paper (author, year) | Sample and data | Method | Main finding | Relevance to the question |
 | --- | --- | --- | --- | --- |
 
 ## 7. Limits of this review

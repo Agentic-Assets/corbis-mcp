@@ -1,13 +1,6 @@
 # Referee report phases
 
-This file is the long form for a host that has the paper-review skill. The MCP resource `docs://workflow-packs/referee-report` is the short host contract for a client that never sees these files.
-
-The pack leaves out or compresses the following:
-
-- Synthesis here keeps major comments to the few questions that decide the recommendation, usually three to five. The pack's synthesis line stops at candidate concerns and assessment summaries.
-- Each major comment here uses a bold question heading, locations, evidence paragraphs, and a Resolution line. The pack states that shape in one sentence.
-- The confidential note here is two or three sentences on fit and severity, then what you checked yourself, such as recomputed table means. The pack asks for fit, severity, and what you checked yourself.
-- Policy and journal claims, the claim ledger, file versioning, and the second-reader briefs are in `references/report-verification.md`. Trimming and tone rules are in `references/calibration-checklist.md`. The pack's verify list is the short check only.
+Policy and journal claims, the claim ledger, file versioning, and the second-reader briefs are in `references/report-verification.md`. Trimming and tone rules are in `references/calibration-checklist.md`.
 
 ## Phases
 
@@ -22,7 +15,7 @@ The pack leaves out or compresses the following:
 
 ## Concern format
 
-Work notes for each concern: phase, severity (high, medium, or low), the issue stated plainly, where it appears, why it matters, and a concrete suggested resolution. Literature concerns in the report name papers that Corbis returned. A paper confirmed only in Crossref may appear in the report when labeled "confirmed by Crossref", and stays out of `citationEvidence`.
+Work notes for each concern: phase, severity (high, medium, or low), the issue stated plainly, where it appears, why it matters, and a concrete suggested resolution. Literature concerns in the report name papers that Corbis returned.
 
 In the report itself, write each major comment as:
 
@@ -38,9 +31,9 @@ Use the user's existing structure when they have one. Otherwise:
 
 ```markdown
 **Referee Report**
-*<Journal, if given>*
-Manuscript <ID, if given>
-"<Title>"
+*[Journal, if given]*
+Manuscript [ID, if given]
+"[Title]"
 
 ## Summary and Recommendation
 One paragraph on what the paper does, one on the headline results with numbers, and one with the recommendation and what the required changes would clarify.
@@ -64,7 +57,7 @@ Keep process notes (tool limitations, "Local review", what you could not verify)
 
 ## Scored evaluation input (enterprise)
 
-`referee_report_evaluate` takes summaries, not the manuscript. Include only citation evidence that came from Corbis tools. A paper confirmed only by Crossref stays out of `citationEvidence` and may be named in the local report when labeled "confirmed by Crossref". The evaluator has no provenance field: a row the host sends is rendered as title and year with no Crossref label. The sealed markdown is an extra artifact. It must not replace the local report.
+`referee_report_evaluate` takes summaries, not the manuscript. Include only citation evidence that came from Corbis tools. The evaluator has no provenance field, so a paper from any other source would look like a Corbis one. The sealed markdown is an extra artifact. It must not replace the local report.
 
 ```json
 {
@@ -92,7 +85,6 @@ Keep process notes (tool limitations, "Local review", what you could not verify)
       "year": 2025,
       "journal": "Journal",
       "doi": "10.xxxx/example",
-      "url": "https://doi.org/10.xxxx/example",
       "summary": "Why this evidence matters."
     }
   ]
