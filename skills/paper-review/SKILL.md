@@ -47,7 +47,7 @@ On a paid plan, start a full referee report by calling `referee_report_procedure
 
 A technical audit works the same way on a paid plan: call `technical_audit_procedure`, run its stages on your own model, and run the verification and calibration passes below on the draft. Call `technical_audit_check` last, with every finding and dropped candidate, fix every failed check (calling it again after those edits), and keep the check result out of the report. If either tool is missing or denied, say so once in your reply and use the phase file below.
 
-When a procedure tool ran, its stages and report template replace the phase file and its template: a technical audit then keeps dropped candidates out of the report and shows only unresolved major or critical items under Manual Review.
+When a procedure tool ran, its stages and report template replace the phase file and its template, including at final delivery, where the full review section below names the phase reference. A technical audit then keeps dropped candidates out of the report and shows only unresolved major or critical items under Manual Review.
 
 ## Full review (referee report or technical audit)
 
