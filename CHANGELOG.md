@@ -4,9 +4,12 @@ All notable changes to this plugin are documented here.
 
 ## 0.5.6
 
-- Skills: plainer wording for connecting Corbis, Crossref lookups, text extraction, and parallel reviewers. The steps are unchanged.
+- citations, literature-review, and paper-review: name the DOIs and ask before looking them up in Crossref. Earlier versions looked them up without asking.
+- paper-review: say what a scored evaluation sends to Corbis, and run it only when the user agrees.
+- Skills: when Corbis is not connected, ask the user to reconnect instead of retrying through another connection.
+- Skills: plainer wording for connecting Corbis, text extraction, and parallel reviewers.
 - onboarding: remove a maintainer note about how one client imports skills.
-- The Claude directory listing now has its own smaller package and README.
+- The Claude directory listing now has its own smaller package and README. It leaves out the procedures served by Corbis and the Crossref check.
 
 ## 0.5.5
 

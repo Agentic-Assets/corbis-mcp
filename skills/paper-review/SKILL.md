@@ -9,13 +9,16 @@ Review a manuscript the way a careful referee would, or verify and tighten a ref
 
 ## Ground rules
 
-- Cite only papers, data, and quotes that a Corbis tool returned in this conversation, that the user supplied, or that you confirmed with the registry check below. Never invent a DOI, author, year, title, or quote.
+- Cite only papers, data, and quotes that a Corbis tool returned in this conversation or that the user supplied. Never invent a DOI, author, year, title, or quote.
 - Say when evidence is thin, old, mixed, or limited to one market or domain. Never describe the output as free of errors or hallucinations.
 - Some optional steps use premium tools that need an enterprise plan. If a premium tool is not in your tool list, or returns an access or plan error, tell the user once that the step needs an enterprise plan (current plans: the Corbis pricing page), then continue with the standard tools. Never retry a denied tool.
 - Research tool calls may use Corbis credits. Use a batch tool when one exists, and never re-fetch details for a paper already retrieved in this conversation.
 - Quick mode is the default for a narrow question: at most 5 Corbis tool calls, a short cited answer, then an offer to run the full workflow. Use full mode when the user asks for a review, report, or audit, or accepts that offer.
-- If no Corbis tools are available, or a Corbis call returns a sign-in or connection error, first retry the call once through any other Corbis connection in your tool list (the same tool name from another Corbis server). That retry counts toward the quick-mode limit, so skip it when no calls remain. If none works, ask the user to connect or reconnect Corbis (from the client's list of connectors) instead of answering from memory. Do not switch to another source, such as a web search or another citation database, unless the user asks. Crossref is the named exception, and only as the registry check below states: a DOI the user supplied or a Corbis tool returned, when the metadata looks wrong or the record is missing, one fetch per cited paper, labeled "confirmed by Crossref", never a DOI from memory. Label anything else from another source as not verified by Corbis.
-- Registry check: when a DOI from the user's material or a Corbis record has metadata that looks wrong (authors, year, title), or its paper is missing from Corbis, and you have a web-fetch tool, you may look up that DOI in the public Crossref registry, once per cited paper, without asking. Label the result as confirmed by Crossref, not by Corbis. Never look up a DOI you recall from memory. Without a web-fetch tool, mark the paper as not verified.
+- If no Corbis tools are available, or a Corbis call returns a sign-in or connection error, ask the user to connect or reconnect Corbis (from the client's list of connectors) instead of answering from memory. Do not switch to another source, such as a web search or another citation database, unless the user asks, and label anything from another source as not verified by Corbis.
+
+## Registry check
+
+When a DOI from the user's material or a Corbis record has metadata that looks wrong (authors, year, title), or its paper is missing from Corbis, and you have a web-fetch tool, offer to check that DOI in the public Crossref registry. Name the DOIs, look them up only after the user agrees, and do it once per cited paper. Never look up a DOI you recall from memory. You may cite a paper confirmed this way when you label it "confirmed by Crossref", not verified by Corbis. Keep its fields out of corrected BibTeX, verified exports and any evidence sent to a Corbis tool. If the user declines, or you have no web-fetch tool, mark the paper as not verified.
 
 ## Before you start
 
@@ -38,13 +41,17 @@ Review a manuscript the way a careful referee would, or verify and tighten a ref
 3. Corbis calls are optional here (at most 5). Use one `literature_retrieve` call only if an issue depends on related work.
 4. Offer the full review.
 
-## Full review (referee report or technical audit)
+## Corbis-hosted procedures
 
-On a paid plan, start a referee report by calling `referee_report_procedure` and follow the stages it returns on your own model; Corbis supplies the procedure and retrieval, not the review. Before delivering, call `referee_report_check` with the recommendation, must-address issues, and citation evidence, fix every failed check, and keep the check result out of the report. If either tool is missing from your tool list or returns an access or plan error, say once in your reply that the Corbis procedure needs a paid plan, then use the phase file below. Never retry a denied tool.
+On a paid plan, start a full referee report by calling `referee_report_procedure` and follow the stages it returns on your own model; Corbis supplies the procedure and retrieval, not the review. Before delivering, call `referee_report_check` with the recommendation, must-address issues, and citation evidence, fix every failed check, and keep the check result out of the report. If either tool is missing from your tool list or returns an access or plan error, say once in your reply that the Corbis procedure needs a paid plan, then use the phase file below. Never retry a denied tool.
 
 A technical audit works the same way on a paid plan: call `technical_audit_procedure`, run its stages on your own model, and run the verification and calibration passes below on the draft. Call `technical_audit_check` last, with every finding and dropped candidate, fix every failed check (calling it again after those edits), and keep the check result out of the report. If either tool is missing or denied, say so once in your reply and use the phase file below.
 
-When a procedure tool ran, its stages and report template replace the phase file: a technical audit then keeps dropped candidates out of the report and shows only unresolved major or critical items under Manual Review. Otherwise, follow `references/referee-report-phases.md` for a referee report or `references/technical-audit-phases.md` for a technical audit. Those files are the long form. `docs://workflow-packs/referee-report` and `docs://workflow-packs/technical-audit` are the short host contract for a client that never sees this skill. Each phase file lists what that pack leaves out.
+When a procedure tool ran, its stages and report template replace the phase file and its template: a technical audit then keeps dropped candidates out of the report and shows only unresolved major or critical items under Manual Review.
+
+## Full review (referee report or technical audit)
+
+Follow `references/referee-report-phases.md` for a referee report or `references/technical-audit-phases.md` for a technical audit.
 
 Evidence tools during the phases:
 
@@ -52,13 +59,13 @@ Evidence tools during the phases:
 - Bibliography health (technical audit): `verify_bibtex` on the manuscript's references when the user supplies BibTeX.
 - Reference list for papers you cite in the report: `render_citations`.
 
-Before delivering, run the verification pass in `references/report-verification.md` and the calibration pass in `references/calibration-checklist.md` on your own draft. A fresh draft fails the same ways a user's draft does. Deliver the report in the procedure's template when a procedure tool ran, otherwise in the template from the phase reference, or in the user's own structure when they have one.
+Before delivering, run the verification pass in `references/report-verification.md` and the calibration pass in `references/calibration-checklist.md` on your own draft. A fresh draft fails the same ways a user's draft does. Deliver the report in the template from the phase reference, or in the user's own structure when they have one.
 
 ## Verify a report
 
-Follow `references/report-verification.md` for the claim ledger, arithmetic, edit rules, and the verification log. Follow `references/calibration-checklist.md` for tone, overstatement, and trimming. In short:
-
 Use this section only when a draft report is already present. A manuscript-only request is not verify mode. When a draft report is present, this mode is full mode: the 5-call cap does not apply. Build the full claim ledger, and look up every DOI the report cites with `get_paper_details_batch`, in as few calls as possible. That lookup is abstract-grade and does not prove a characterization the abstract does not contain.
+
+Follow `references/report-verification.md` for the claim ledger, arithmetic, edit rules, and the verification log. Follow `references/calibration-checklist.md` for tone, overstatement, and trimming. In short:
 
 1. Work from copies. When you work with files, never edit the user's files in place: save each revision as a new version (for example `_v2`, `_v3`) next to the original. In a chat without file access, return the revised text in your reply.
 2. If there are several versions of the report, compare them first, ignoring formatting, so you know which text is current and whether older copies differ in substance.
@@ -76,7 +83,7 @@ Treat what they return as candidates. Re-check each one against the source befor
 ## Citations
 
 - Look up every DOI the report cites with `get_paper_details_batch`, in as few calls as possible. That lookup is abstract-grade and does not prove a characterization the abstract does not contain.
-- Corbis metadata can be wrong: online-first years differ from print years, and author disambiguation can attach a different person with a similar name. When a record looks off, or a cited paper is missing from Corbis, use the Crossref check in the ground rules.
+- Corbis metadata can be wrong: online-first years differ from print years, and author disambiguation can attach a different person with a similar name. When a record looks off, or a cited paper is missing from Corbis, say so and mark it as not verified.
 - Check titles word for word. A dropped word in a title is a real error.
 
 ## Deliverables
@@ -88,9 +95,9 @@ Keep process notes (tool limits, what you could not verify, "local review") out 
 
 ## Scored evaluation (enterprise upgrade)
 
-After the local report, on enterprise plans:
+After the local report, on enterprise plans, offer a scored evaluation by Corbis. Say that it sends your assessment summaries, or for a technical audit your findings with their manuscript quotes, to Corbis, and run it only when the user agrees:
 
 - Referee report: call `referee_report_evaluate` with the summary contract in `references/referee-report-phases.md`. The sealed markdown is an extra artifact. It must not replace the local report.
 - Technical audit: call `technical_audit_evaluate` with the findings contract in `references/technical-audit-phases.md`. The sealed markdown is an extra artifact. It must not replace the local technical audit. `droppedFindings` reasons are host-reply notes and must not be copied into Dropped Candidates.
 
-If the tool is unavailable or denied, deliver the local report and say once, in your reply rather than inside the report, that this is a local review and the scored evaluation needs an enterprise plan.
+If the user agrees but the tool is unavailable or denied, deliver the local report and say once, in your reply rather than inside the report, that this is a local review and the scored evaluation needs an enterprise plan.

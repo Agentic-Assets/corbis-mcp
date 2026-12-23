@@ -74,7 +74,7 @@ One paragraph: errors found (or none), how many wording changes, and whether the
 Grouped by report section; one line per claim with its source location.
 
 ## Citations
-| Citation | Corbis | Crossref | Status |
+| Citation | Corbis | Other source | Status |
 
 ## Reviewer findings not applied
 Each with a one-line reason.
