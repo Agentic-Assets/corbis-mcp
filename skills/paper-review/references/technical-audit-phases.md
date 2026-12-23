@@ -1,12 +1,5 @@
 # Technical audit phases
 
-This file is the long form for a host that has the paper-review skill. The MCP resource `docs://workflow-packs/technical-audit` is the short host contract for a client that never sees these files.
-
-The pack leaves out or compresses the following:
-
-- The verify step here points at `references/report-verification.md`. The pack states the re-check in one phase line: quote, location, and numbers, then drop a candidate whose quote fails or that the paper already answers.
-- A finding here names severity, category, a short title, location, the exact quote, the problem, why the quote supports the finding, and a concrete fix. The pack folds that list into one template sentence.
-
 ## Phases
 
 1. **Intake:** title, files, target venue, methods, tables, figures, appendices, code, and data availability.

@@ -31,7 +31,7 @@ Every skill works on standard Corbis plans. Some optional steps use tools that n
 
 ## Data and privacy
 
-The plugin contains written instructions and the address of the Corbis connector, https://www.corbis.ai/api/mcp/universal. It runs nothing on your computer and stores nothing itself. When Claude calls a Corbis tool, your research question, the manuscript excerpts or summaries that step needs, and any BibTeX you ask it to check are sent to Corbis under your account. When a reference looks wrong or is missing from Corbis, the skills may look up its DOI in the public Crossref registry.
+The plugin contains written instructions and the address of the Corbis connector, https://www.corbis.ai/api/mcp/universal. It contains no code and sends data only to Corbis. When Claude calls a Corbis tool, your research question or claim, the abstract, excerpts or summaries of a manuscript that step needs, and any BibTeX you ask it to check are sent to Corbis under your account. A scored evaluation of a review also sends its findings with short manuscript quotes, and runs only if you agree. When you ask for files, paper-review has Claude save new versions beside yours and leave your originals unchanged.
 
 Most Corbis tools look things up. Some can change your Corbis account. When you ask, Claude can link or unlink your public research identity. Other tools manage papers you post on Corbis and your researcher page. Those work only if you turn on that permission when you connect. It starts turned off, and publishing a paper needs your approval on the Corbis website. No skill in this plugin uses any of these tools.
 
