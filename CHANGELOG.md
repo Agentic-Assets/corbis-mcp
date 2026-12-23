@@ -2,6 +2,16 @@
 
 All notable changes to this plugin are documented here.
 
+## 0.5.6
+
+- Skills: plainer wording for connecting Corbis, Crossref lookups, text extraction, and parallel reviewers. The steps are unchanged.
+- onboarding: remove a maintainer note about how one client imports skills.
+- The Claude directory listing now has its own smaller package and README.
+
+## 0.5.5
+
+- README: correct the setup steps for Claude, Claude Science, Claude Code, Codex, Cursor, and ChatGPT; link the Claude directory listing; add three first prompts; explain what to do when a client asks you to connect again; and clarify which steps depend on your plan.
+
 ## 0.5.4
 
 - paper-review: on paid plans, a technical audit follows the Corbis technical-audit procedure (`technical_audit_procedure`) on your own model, with adversarial verification of every finding, and is checked with `technical_audit_check` before delivery. Without a paid plan the skill uses its phase file as before.

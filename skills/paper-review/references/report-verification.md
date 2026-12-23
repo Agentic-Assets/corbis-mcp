@@ -5,7 +5,7 @@ Use this when the user already has a report (theirs, or a draft you wrote) and w
 ## 1. Set up
 
 - Keep the inputs untouched. When you work with files, copy them into one folder and work only on new versions. In a chat without file access, quote the current text and return revised text in your reply.
-- When you can run code, extract searchable text once, for example `pdftotext -layout paper.pdf paper.txt`, `pandoc supplement.docx -t plain --wrap=none -o supplement.txt`, and `pandoc report.docx -t markdown -o report.md`.
+- When you can run code, extract searchable text once from the paper, the supplement and the report, keeping the page layout so tables stay readable.
 - If there are several report versions (for example a Word file and a newer Markdown file), compare them after normalizing quotes, escapes and list markers. Tell the user whether they differ in substance or only in formatting, and work from the latest.
 
 ## 2. Claim ledger
@@ -28,7 +28,7 @@ Keep a "verified as written" list as well as a "changed" list. The user wants to
 
 ## 3. Arithmetic
 
-When you can run code, write a short script that types in the table values the report relies on and prints each derived figure next to the report's figure. Otherwise show the arithmetic in the log. Cover:
+When you can run code, enter the table values the report relies on in a few lines of code and print each derived figure next to the report's figure. Otherwise show the arithmetic in the log. Cover:
 
 - means computed from cell values;
 - differences against reported contrasts;
@@ -46,7 +46,7 @@ Differences within the rounding of the inputs are fine; say so rather than "corr
 
 ## 5. Independent reviewer briefs
 
-When your client can run subagents, give each reviewer the file paths (or the pasted text) and the brief below, not your findings.
+When your client supports parallel reviewers, give each one the file paths (or the pasted text) and the brief below, not your findings.
 
 **Fact-checker brief.** Check every number (recompute derived ones and show the arithmetic), every quote, every section or table reference, every absence claim (search the full text), and every description of the design against the manuscript and supplement. Do not assess external literature. Return findings most serious first, each with: the exact report text, what is wrong, the evidence quoted with its location, a minimal corrected wording, a severity (error, imprecise, or nitpick), and your confidence. End with a "checked and correct" list. Do not edit files.
 
@@ -60,14 +60,14 @@ For each item give the exact text, the problem, the evidence (for A), a minimal 
 ## 6. Verification log template
 
 ```markdown
-# <Manuscript ID> referee report: verification log
+# [Manuscript ID] referee report: verification log
 
-Checked <date>. Sources: <files>. Report checked: <file and version>.
+Checked [date]. Sources: [files]. Report checked: [file and version].
 
 ## Result
 One paragraph: errors found (or none), how many wording changes, and whether the recommendation changed.
 
-## Changes in <new version>
+## Changes in [new version]
 | # | Location | Before | Issue | After |
 
 ## Verified as written

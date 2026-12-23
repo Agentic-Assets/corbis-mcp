@@ -38,9 +38,9 @@ Use the user's existing structure when they have one. Otherwise:
 
 ```markdown
 **Referee Report**
-*<Journal, if given>*
-Manuscript <ID, if given>
-"<Title>"
+*[Journal, if given]*
+Manuscript [ID, if given]
+"[Title]"
 
 ## Summary and Recommendation
 One paragraph on what the paper does, one on the headline results with numbers, and one with the recommendation and what the required changes would clarify.
@@ -92,7 +92,6 @@ Keep process notes (tool limitations, "Local review", what you could not verify)
       "year": 2025,
       "journal": "Journal",
       "doi": "10.xxxx/example",
-      "url": "https://doi.org/10.xxxx/example",
       "summary": "Why this evidence matters."
     }
   ]
